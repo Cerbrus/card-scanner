@@ -72,7 +72,8 @@ export class CardReader {
         });
 
         if (message.stop_reason === 'refusal') {
-            throw new Error(`the model declined to read the photos${message.stop_details?.explanation ? `: ${message.stop_details.explanation}` : ''}`);
+            const explanation = message.stop_details?.type === 'refusal' ? message.stop_details.explanation : null;
+            throw new Error(`the model declined to read the photos${explanation ? `: ${explanation}` : ''}`);
         }
         if (!message.parsed_output) {
             throw new Error(`the model gave no usable answer (stop reason ${message.stop_reason})`);
